@@ -1,0 +1,6 @@
+
+record(ai, "$(NAME)") {
+    field(DTYP,"asynInt32")
+    field(INP,"@asyn($(PORT) $(OFFSET))MODBUS_DATA")
+    field(SCAN, "1 second")
+}

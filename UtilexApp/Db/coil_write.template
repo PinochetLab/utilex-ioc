@@ -1,0 +1,7 @@
+## Coil 
+record(bo, "$(NAME)") {
+    field(DTYP, "asynUInt32Digital")
+    field(OUT, "@asynMask($(PORT) $(OFFSET) 0x1)")
+    field(ZNAM, "0")
+    field(ONAM, "1")
+}

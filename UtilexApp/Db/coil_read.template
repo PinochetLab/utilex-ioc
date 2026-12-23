@@ -1,0 +1,8 @@
+## Coil 
+record(bi, "$(NAME)") {
+    field(DTYP, "asynUInt32Digital")
+    field(INP, "@asynMask($(PORT) $(OFFSET) 0x1)")
+    field(SCAN, "1 second")
+    field(ZNAM, "0")
+    field(ONAM, "1")
+}

@@ -1,0 +1,5 @@
+
+record(ao, "$(NAME)") {
+    field(DTYP,"asynInt32")
+    field(OUT,"@asyn($(PORT) $(OFFSET))MODBUS_DATA")
+}

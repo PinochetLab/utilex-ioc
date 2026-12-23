@@ -1,0 +1,6 @@
+epicsEnvSet("IOC","iocUtilex")
+epicsEnvSet("TOP","/home/amvorobev/EPICS/IOCs/utilexioc-main")
+epicsEnvSet("EPICS_BASE","/home/amvorobev/EPICS/epics-base")
+epicsEnvSet("ASYN","/home/amvorobev/EPICS/support/asyn")
+epicsEnvSet("MODBUS","/home/amvorobev/EPICS/support/modbus")
+epicsEnvSet("STREAM","/home/amvorobev/EPICS/support/stream/StreamDevice")

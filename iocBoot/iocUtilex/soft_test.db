@@ -1,0 +1,15 @@
+record(ai, "TEST:IOC:ALIVE") {
+    field(DTYP, "Soft Channel")
+    field(INP, "1")
+    field(SCAN, "1 second")
+}
+
+record(ao, "TEST:IOC:VALUE") {
+    field(DTYP, "Soft Channel")
+    field(VAL, "42")
+}
+
+record(stringin, "TEST:IOC:MESSAGE") {
+    field(DTYP, "Soft Channel")
+    field(VAL, "IOC is running")
+}

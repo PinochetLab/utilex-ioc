@@ -1,0 +1,136 @@
+#### Coil register ####
+file "db/coil_write.template" {pattern
+{NAME,                                      OFFSET,    PORT                            }
+{"PE-$(AP):RG$(RG_NUM):HEX-CondOn:Cmd",     0,         "PE-$(AP):RG$(RG_NUM)-CoilWrite"}
+}
+
+file "db/coil_read.template" {pattern
+{NAME,                                      OFFSET,    PORT                           }
+{"PE-$(AP):RG$(RG_NUM):HEX-CondOn:RB",      0,         "PE-$(AP):RG$(RG_NUM)-CoilRead"}
+}
+
+## Alarm - авария
+
+#### FLOAT Holding register ####
+file "db/float_holding_write.template" {pattern
+{NAME,                                                      OFFSET,   PORT                                    }
+{"PE-$(AP):RG$(RG_NUM):HEX-Temp:Set",                       0,        "PE-$(AP):RG$(RG_NUM)-FloatHoldingWrite"}
+}
+
+file "db/float_holding_read.template" {pattern
+{NAME,                                                      OFFSET,   PORT                                   }
+{"PE-$(AP):RG$(RG_NUM):HEX-Temp:RB",                        0,        "PE-$(AP):RG$(RG_NUM)-FloatHoldingRead"}
+}
+
+#### INT Holding registers ####
+file "db/int_holding_write.template" {pattern
+{NAME,                                                      OFFSET,     PORT                                }
+#{"PE-$(AP):RG$(RG_NUM):HEX-Temp:Set",                       0,        "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+{"PE-$(AP):RG$(RG_NUM):HEX-FanSpeed:Set",                   0,        "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"} 
+{"PE-$(AP):RG$(RG_NUM):HEX-FanCtrl:Set",                    1,        "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumFltThr:Set",                  2,        "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+{"PE-$(AP):RG$(RG_NUM):HEX-TempFltThr:Set",                 4,        "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+{"PE-$(AP):RG$(RG_NUM):HEX-TempAlarmThr:Set",               6,        "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumAlarmThr:Set",                8,        "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempFltThr:Set",            17,       "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempAlarmThr:Set",          19,       "PE-$(AP):RG$(RG_NUM)-IntHoldingWrite"}
+}
+ 
+file "db/int_holding_read.template" {pattern
+{NAME,                                                      OFFSET,   PORT                                 }
+#{"PE-$(AP):RG$(RG_NUM):HEX-Temp:RB",                        0,        "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-FanSpeed:RB",                    0,        "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"} 
+{"PE-$(AP):RG$(RG_NUM):HEX-FanCtrl:RB",                     1,        "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumFltThr:RB",                   2,        "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-TempFltThr:RB",                  4,        "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-TempAlarmThr:RB",                6,        "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumAlarmThr:RB",                 8,       "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempFltThr:RB",             17,       "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempAlarmThr:RB",           19,       "PE-$(AP):RG$(RG_NUM)-IntHoldingRead"}
+}
+
+#### INT Input registers ####
+file "db/int_input.template" {pattern
+{NAME,                                                      OFFSET,   PORT                  }
+{"PE-$(AP):RG$(RG_NUM):HEX-CondStatus:Sts",                 0,        "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-EvapFans:Mea",                   5,        "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+#{"PE-$(AP):RG$(RG_NUM):HEX-Temp:Mea",                       8,        "PE-$(AP):RG$(RG_NUM)-IntInputRead"} # это чтение из регистра, как там есть 
+{"PE-$(AP):RG$(RG_NUM):HEX-DaysBeforeService:Mea",          14,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-FtlRelay:Sts",                   17,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-ColdAreaFlt:Sts",                18,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HotAreaFlt:Sts",                 19,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-InWaterTempFlt:Sts",             20,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-OutWaterTempFlt:Sts",            21,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-AirFlowFlt:Sts",                 22,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-SmokeFlt:Sts",                   23,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-CleverViewFlt:Sts",              24,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-ServiceFlt:Sts",                 25,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-TempFlt:Sts",                    26,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-DrainagePumpFlt:Sts",            27,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-FrontDoor:Sts",           44,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-BackDoor:Sts",            45,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-TopSideDoor:Sts",         46,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-BotSideDoor:Sts",         47,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-TopSideDoor:Sts",        48,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-BotSideDoor:Sts",        49,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-FrontFnCoilDoor:Sts",            50,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-BackFnCoilDoor:Sts",             51,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-BackDoor:Sts",           68,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-FrontDoor:Sts",          69,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumFlt:Sts",                     70,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-OpenValve:Mea",                  71,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-FltCount:Mea",                   72,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+
+# new firmware regs     
+{"PE-$(AP):RG$(RG_NUM):HEX-TempFltThr:Mea",                 73,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumFltThr:Mea",                  75,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-TempAlarmThr:Mea",               77,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumAlarmThr:Mea",                79,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempFltThr:Mea",            81,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempAlarmThr:Mea",          83,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-PIDAlarm:Sts",                   84,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempFlt:Sts",               85,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterAlarm:Sts",                 86,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-HumAlarm:Sts",                   87,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-WaterTempAlarm:Sts",             88,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+
+# new firmware regs     
+{"PE-$(AP):RG$(RG_NUM):HEX-RacksNum:Mea",                   99,       "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-Power:Mea",                      100,      "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-Type:Mea",                       101,      "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-AlarmRelayCounter:Mea",          102,      "PE-$(AP):RG$(RG_NUM)-IntInputRead"}
+}
+
+#### FLOAT Input registers ####
+file "db/float_input.template" {pattern
+{NAME,                                                      OFFSET,    PORT                                 }
+{"PE-$(AP):RG$(RG_NUM):HEX-ColdAreaTemp:Mea",               0,         "PE-$(AP):RG$(RG_NUM)-FloatInputRead"} 
+{"PE-$(AP):RG$(RG_NUM):HEX-HotAreaTemp:Mea",                2,         "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+
+{"PE-$(AP):RG$(RG_NUM):HEX-CoolingCap:Mea",                 5,         "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-Temp:Mea",                       7,         "PE-$(AP):RG$(RG_NUM)-FloatInputRead"} 
+
+{"PE-$(AP):RG$(RG_NUM):HEX-InWaterTemp:Mea",                9,         "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):HEX-OutWaterTemp:Mea",               11,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+
+{"PE-$(AP):RG$(RG_NUM):HEX-EvapFanOperTime:Mea",            14,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"} 
+
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-TopColdArea:Mea",         27,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-MidColdArea:Mea",         29,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-BotColdArea:Mea",         31,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-TopHotArea:Mea",          33,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-MidHotArea:Mea",          35,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-BotHotArea:Mea",          37,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-HumColdArea:Mea",         39,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_LEFT)-HumHotArea:Mea",          41,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-TopColdArea:Mea",        51,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-MidColdArea:Mea",        53,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-BotColdArea:Mea",        55,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-TopHotArea:Mea",         57,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-MidHotArea:Mea",         59,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-BotHotArea:Mea",         61,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-HumColdArea:Mea",        63,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+{"PE-$(AP):RG$(RG_NUM):$(RK_RIGHT)-HumHotArea:Mea",         65,        "PE-$(AP):RG$(RG_NUM)-FloatInputRead"}
+}

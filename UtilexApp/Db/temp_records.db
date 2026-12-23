@@ -1,0 +1,19 @@
+record(calc, "PE-$(AP):RG$(RG_NUM):HEX-Temp:Mea:Display"){
+    field(SCAN, "1 second")
+    field(INPA, "PE-$(AP):RG$(RG_NUM):HEX-Temp:Mea")
+    field(CALC, "A*0.01")
+}
+
+record(calc, "PE-$(AP):RG$(RG_NUM):HEX-Temp:RB:Display"){
+    field(SCAN, "1 second")
+    field(INPA, "PE-$(AP):RG$(RG_NUM):HEX-Temp:RB")
+    field(CALC, "A*0.01")
+}
+
+record(calcout, "PE-$(AP):RG$(RG_NUM):HEX-Temp:Set:Display"){
+    #field(SCAN, "1 second")
+    field(OUT, "PE-$(AP):RG$(RG_NUM):HEX-Temp:Set")
+    field(DOPT, "Use CALC")
+    field(OOPT, "Every Time")
+    field(CALC, "A*100")
+}
